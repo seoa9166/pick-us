@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<!-- saved from url=(0258)file:///C:/Users/%EA%B8%B8%ED%99%8D%EC%84%AD/AppData/Local/Temp/d288c9d8-237f-4c00-b03e-de8ce394837c_%EB%AF%B8%EA%B5%AD%20%EA%B5%AC%EB%A7%A4%EB%8C%80%ED%96%89%20%EC%82%AC%EC%9D%B4%ED%8A%B8%20%EC%8B%9C%EC%95%88%20(2).zip.37c/upload/us-pick-us/promo-video.html -->
+<html lang="ko"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>US pick us — 15초 홍보 영상</title>
+<!-- 한글 폰트: Google Fonts에서 불러오고, 실패해도 기기 기본 한글 폰트로 표시됩니다 -->
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ===== 색상과 글꼴 (여기만 바꾸면 전체 분위기가 바뀌어요) ===== */
+  :root {
+    /* 홈페이지(index.html)와 같은 색: 크림 종이 + 짙은 초록 + 머스터드 + 토마토 */
+    --bg: #f8f3e6;          /* 배경: 크림색 */
+    --text: #1e3a2b;        /* 기본 글자: 짙은 초록 */
+    --yellow: #ecb93f;      /* 강조 1: 머스터드 */
+    --red: #d4553a;         /* 강조 2: 토마토 */
+    --font: "Bagel Fat One", "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", "Nanum Gothic", sans-serif;
+    --font-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; background: #1e3a2b; overflow: hidden; }
+
+  /* 16:9 화면: 창 크기에 맞춰 가장 크게, 비율은 항상 16:9 */
+  #stage {
+    position: absolute; top: 50%; left: 50%;
+    width: min(100vw, 177.78vh); height: min(56.25vw, 100vh);
+    transform: translate(-50%, -50%);
+    background:
+      radial-gradient(circle, rgba(30,58,43,.10) 1.2px, transparent 1.6px) 0 0 / calc(var(--u) * 2.4) calc(var(--u) * 2.4),
+      radial-gradient(ellipse at center, #fffdf7 0%, var(--bg) 75%);
+    border: calc(var(--u) * .8) solid var(--text);
+    overflow: hidden;
+    font-family: var(--font);
+    color: var(--text);
+    /* 글자 크기 기준: 화면 너비의 1% */
+    --u: min(1vw, 1.7778vh);
+  }
+
+  /* 장면 공통: 처음엔 숨김 */
+  .scene {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; opacity: 0; visibility: hidden;
+  }
+  .scene.on { opacity: 1; visibility: visible; }
+
+  /* ===== 0~2초: 제목 쾅 ===== */
+  .title { font-size: calc(var(--u) * 19); line-height: .95; letter-spacing: -0.02em; }
+  .title .us { color: var(--yellow); display: block; -webkit-text-stroke: calc(var(--u) * .35) var(--text); paint-order: stroke fill; }
+  .title .pick { display: block; }
+  .title .pick b { color: var(--red); font-weight: inherit; }
+  .scene.on .title { animation: slam .55s cubic-bezier(.2, 1.6, .4, 1) both; }
+  @keyframes slam {
+    0%   { transform: scale(4); opacity: 0; filter: blur(12px); }
+    60%  { transform: scale(.92); opacity: 1; filter: blur(0); }
+    100% { transform: scale(1); }
+  }
+  /* 쾅 할 때 화면 번쩍 + 흔들림 */
+  #flash { position: absolute; inset: 0; background: var(--yellow); opacity: 0; pointer-events: none; }
+  #flash.go { animation: flash .35s ease-out; }
+  @keyframes flash { 0% { opacity: .85; } 100% { opacity: 0; } }
+  #stage.shake { animation: bigshake .4s linear; }
+  @keyframes bigshake {
+    0%,100% { transform: translate(-50%, -50%); }
+    20% { transform: translate(calc(-50% - 14px), calc(-50% + 8px)); }
+    40% { transform: translate(calc(-50% + 12px), calc(-50% - 10px)); }
+    60% { transform: translate(calc(-50% - 8px), calc(-50% + 6px)); }
+    80% { transform: translate(calc(-50% + 5px), calc(-50% - 3px)); }
+  }
+
+  /* ===== 2~8초: 기능 4개 ===== */
+  .feat .box { display: flex; flex-direction: column; align-items: center; }
+  .feat .num {
+    font-size: calc(var(--u) * 3); color: #fff8ec; background: var(--text);
+    padding: .15em .7em; border-radius: 999px; margin-bottom: calc(var(--u) * 2);
+  }
+  .feat h2 { font-size: calc(var(--u) * 11); line-height: 1.05; font-weight: 400; }
+  .feat h2 em { font-style: normal; color: var(--red); }
+  .feat p {
+    font-family: var(--font-body); font-weight: 900;
+    font-size: calc(var(--u) * 3.4); margin-top: calc(var(--u) * 2.2); color: #2d5a3f;
+  }
+  /* 효과 1: 확대 */
+  .scene.on.fx-zoom .box { animation: zoomIn 1.5s cubic-bezier(.15, .9, .3, 1) both; }
+  @keyframes zoomIn { 0% { transform: scale(.2); opacity: 0; } 35% { opacity: 1; } 100% { transform: scale(1.06); opacity: 1; } }
+  /* 효과 2: 슬라이드 */
+  .scene.on.fx-slide .box { animation: slideIn 1.5s cubic-bezier(.15, .9, .3, 1) both; }
+  @keyframes slideIn { 0% { transform: translateX(110%) skewX(-12deg); } 35% { transform: translateX(-2%) skewX(0); } 100% { transform: translateX(-6%); } }
+  /* 효과 3: 살짝 흔들림 */
+  .scene.on.fx-shake .box { animation: popIn .25s ease-out both, wobble .4s .25s ease-in-out 3; }
+  @keyframes popIn { 0% { transform: scale(1.4); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+  @keyframes wobble {
+    0%,100% { transform: rotate(0) translateX(0); }
+    25% { transform: rotate(-1.5deg) translateX(-6px); }
+    75% { transform: rotate(1.5deg) translateX(6px); }
+  }
+  /* 장면이 끝날 때 휙 사라짐 */
+  .scene.out { animation: outFast .2s ease-in forwards; }
+  @keyframes outFast { to { opacity: 0; transform: scale(1.15); } }
+
+  /* 진행 막대 */
+  #bar { position: absolute; left: 0; bottom: 0; height: calc(var(--u) * .5); background: var(--red); width: 0; }
+
+  /* ===== 8~12초: 숫자 카운트업 ===== */
+  .counts { display: flex; gap: calc(var(--u) * 5); align-items: flex-start; }
+  .count { opacity: 0; transform: translateY(40px); }
+  .scene.on .count { animation: up .4s ease-out forwards; }
+  .scene.on .count:nth-child(2) { animation-delay: .25s; }
+  .scene.on .count:nth-child(3) { animation-delay: .5s; }
+  @keyframes up { to { opacity: 1; transform: none; } }
+  .count .big { font-size: calc(var(--u) * 13); line-height: 1; color: var(--red); font-variant-numeric: tabular-nums; }
+  .count .big small { font-size: .45em; color: var(--text); margin-left: .05em; }
+  .count .label { font-family: var(--font-body); font-weight: 900; font-size: calc(var(--u) * 2.6); margin-top: calc(var(--u) * 1.2); color: #2d5a3f; }
+  .counts-head { font-size: calc(var(--u) * 4.2); margin-bottom: calc(var(--u) * 3.5); }
+  .counts-head span { color: var(--red); }
+
+  /* ===== 12~15초: 마무리 ===== */
+  .cta { font-size: calc(var(--u) * 12); line-height: 1; }
+  .cta span { color: var(--red); }
+  .scene.on .cta { animation: slam .6s cubic-bezier(.2, 1.6, .4, 1) both; }
+  .url {
+    margin-top: calc(var(--u) * 4);
+    font-family: var(--font-body); font-weight: 900; font-size: calc(var(--u) * 4.4);
+    color: #fff8ec; background: var(--text); padding: .25em .8em; border-radius: calc(var(--u) * 1);
+    opacity: 0;
+  }
+  .scene.on .url { animation: up .5s .6s ease-out forwards; }
+  .brand { margin-top: calc(var(--u) * 2.5); font-size: calc(var(--u) * 3); opacity: 0; }
+  .brand b { color: var(--red); font-weight: inherit; }
+  .scene.on .brand { animation: up .5s .9s ease-out forwards; }
+
+  /* 다시보기 버튼 (오른쪽 아래) */
+  #replay {
+    position: fixed; right: 20px; bottom: 20px; z-index: 10;
+    font-family: var(--font-body); font-weight: 900; font-size: 16px;
+    color: #1e3a2b; background: #ecb93f; border: 2px solid #1e3a2b; border-radius: 999px;
+    padding: 12px 22px; cursor: pointer; box-shadow: 0 4px 16px rgba(0,0,0,.5);
+  }
+  #replay:hover { background: #fff8ec; }
+  #replay:focus-visible { outline: 3px solid #d4553a; outline-offset: 3px; }
+</style>
+</head>
+<body>
+
+<div id="stage" class="shake">
+  <!-- 장면 1: 제목 -->
+  <section class="scene" id="s-title">
+    <h1 class="title"><span class="us">US</span><span class="pick">pick <b>us</b></span></h1>
+  </section>
+
+  <!-- 장면 2~5: 기능 4개 (문구는 index.html에 있는 그대로) -->
+  <section class="scene feat fx-zoom" id="f1">
+    <div class="box">
+      <div class="num">01</div>
+      <h2>현지 사진<br><em>인증 100%</em></h2>
+      <p>구매부터 포장까지 단계마다 올려드려요</p>
+    </div>
+  </section>
+  <section class="scene feat fx-slide" id="f2">
+    <div class="box">
+      <div class="num">02</div>
+      <h2><em>견적 확인</em> 후 결제</h2>
+      <p>상품가·수수료·배송비를 원화로 투명하게</p>
+    </div>
+  </section>
+  <section class="scene feat fx-shake" id="f3">
+    <div class="box">
+      <div class="num">03</div>
+      <h2>주 1회<br><em>묶음 발송</em></h2>
+      <p>모아서 보내 배송비를 아껴요</p>
+    </div>
+  </section>
+  <section class="scene feat fx-zoom" id="f4">
+    <div class="box">
+      <div class="num">04</div>
+      <h2><em>공동구매</em></h2>
+      <p>같은 상품을 여럿이 함께 사면 배송비와 수수료를 나눠 내요.</p>
+    </div>
+  </section>
+
+  <!-- 장면 6: 숫자 카운트업 (숫자는 index.html에 있는 그대로) -->
+  <section class="scene" id="s-count">
+    <div class="counts-head">미국에만 있는 그거, <span>대신 사다 드릴게요.</span></div>
+    <div class="counts">
+      <div class="count">
+        <div class="big"><span class="n" data-to="24">24</span><small>시간</small></div>
+        <div class="label">안에 원화 견적</div>
+      </div>
+      <div class="count">
+        <div class="big"><span class="n" data-to="100">100</span><small>%</small></div>
+        <div class="label">현지 사진 인증</div>
+      </div>
+      <div class="count">
+        <div class="big"><span class="n" data-to="7">7</span><small>%</small></div>
+        <div class="label">공동구매 수수료</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 장면 7: 마무리 -->
+  <section class="scene on" id="s-end">
+    <div class="cta">지금 <span>구매하세요</span></div>
+    <div class="url">seoa9166.github.io/pick-us</div>
+    <div class="brand">US pick <b>us</b></div>
+  </section>
+
+  <div id="flash" class="go"></div>
+  <div id="bar" style="transition: width 15s linear; width: 100%;"></div>
+</div>
+
+<button id="replay" type="button">다시보기</button>
+
+<script>
+  // ===== 타임라인 (단위: 초) — 숫자만 바꾸면 순서·길이를 조절할 수 있어요 =====
+  var TIMELINE = [
+    { id: 's-title', start: 0,  end: 2,  bang: true },
+    { id: 'f1',      start: 2,  end: 3.5 },
+    { id: 'f2',      start: 3.5, end: 5 },
+    { id: 'f3',      start: 5,  end: 6.5 },
+    { id: 'f4',      start: 6.5, end: 8 },
+    { id: 's-count', start: 8,  end: 12, count: true },
+    { id: 's-end',   start: 12, end: 15, bang: true, stay: true }
+  ];
+  var TOTAL = 15;
+
+  var stage = document.getElementById('stage');
+  var flash = document.getElementById('flash');
+  var bar = document.getElementById('bar');
+  var timers = [];
+  var rafId = null;
+
+  // 애니메이션을 처음부터 다시 시작시키는 도우미
+  function restart(el, cls) {
+    el.classList.remove(cls);
+    void el.offsetWidth; // 브라우저가 변화를 인식하도록 한 번 읽어줌
+    el.classList.add(cls);
+  }
+
+  function bang() {
+    restart(flash, 'go');
+    restart(stage, 'shake');
+  }
+
+  // 0에서 목표 숫자까지 올라가는 카운트업
+  function countUp(scene) {
+    var nums = scene.querySelectorAll('.n');
+    var duration = 2200;
+    var t0 = performance.now();
+    function tick(now) {
+      var p = Math.min((now - t0) / duration, 1);
+      var eased = 1 - Math.pow(1 - p, 3); // 끝에서 천천히 멈춤
+      nums.forEach(function (n) {
+        n.textContent = Math.round(Number(n.dataset.to) * eased);
+      });
+      if (p < 1) rafId = requestAnimationFrame(tick);
+    }
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function reset() {
+    timers.forEach(clearTimeout);
+    timers = [];
+    if (rafId) cancelAnimationFrame(rafId);
+    document.querySelectorAll('.scene').forEach(function (s) {
+      s.classList.remove('on', 'out');
+    });
+    document.querySelectorAll('.n').forEach(function (n) { n.textContent = '0'; });
+    bar.style.transition = 'none';
+    bar.style.width = '0';
+  }
+
+  function play() {
+    reset();
+    void bar.offsetWidth;
+    bar.style.transition = 'width ' + TOTAL + 's linear';
+    bar.style.width = '100%';
+
+    TIMELINE.forEach(function (step) {
+      var el = document.getElementById(step.id);
+      timers.push(setTimeout(function () {
+        el.classList.add('on');
+        if (step.bang) bang();
+        if (step.count) countUp(el);
+      }, step.start * 1000));
+      if (!step.stay) {
+        timers.push(setTimeout(function () { el.classList.add('out'); }, (step.end - 0.2) * 1000));
+        timers.push(setTimeout(function () { el.classList.remove('on', 'out'); }, step.end * 1000));
+      }
+    });
+  }
+
+  document.getElementById('replay').addEventListener('click', play);
+
+  // 페이지를 열면 자동 재생 (폰트가 준비되면 바로, 늦어도 1초 안에 시작)
+  var started = false;
+  function startOnce() { if (!started) { started = true; play(); } }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(startOnce);
+  setTimeout(startOnce, 1000);
+</script>
+
+
+</body></html>
