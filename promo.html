@@ -7,27 +7,31 @@
 <!-- 한글 폰트: Google Fonts에서 불러오고, 실패해도 기기 기본 한글 폰트로 표시됩니다 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=IBM+Plex+Sans+KR:wght@600;700&display=swap" rel="stylesheet">
 <style>
   /* ===== 색상과 글꼴 (여기만 바꾸면 전체 분위기가 바뀌어요) ===== */
   :root {
-    --bg: #07070b;          /* 배경: 거의 검정 */
-    --text: #ffffff;        /* 기본 글자: 흰색 */
-    --yellow: #ffd60a;      /* 강조 1: 노랑 */
-    --red: #ff3b3b;         /* 강조 2: 빨강 */
-    --font: "Black Han Sans", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", "Nanum Gothic", sans-serif;
-    --font-body: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", sans-serif;
+    /* 홈페이지(index.html)와 같은 색: 크림 종이 + 짙은 초록 + 머스터드 + 토마토 */
+    --bg: #f8f3e6;          /* 배경: 크림색 */
+    --text: #1e3a2b;        /* 기본 글자: 짙은 초록 */
+    --yellow: #ecb93f;      /* 강조 1: 머스터드 */
+    --red: #d4553a;         /* 강조 2: 토마토 */
+    --font: "Bagel Fat One", "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", "Nanum Gothic", sans-serif;
+    --font-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", sans-serif;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body { width: 100%; height: 100%; background: #000; overflow: hidden; }
+  html, body { width: 100%; height: 100%; background: #1e3a2b; overflow: hidden; }
 
   /* 16:9 화면: 창 크기에 맞춰 가장 크게, 비율은 항상 16:9 */
   #stage {
     position: absolute; top: 50%; left: 50%;
     width: min(100vw, 177.78vh); height: min(56.25vw, 100vh);
     transform: translate(-50%, -50%);
-    background: radial-gradient(ellipse at center, #15151f 0%, var(--bg) 70%);
+    background:
+      radial-gradient(circle, rgba(30,58,43,.10) 1.2px, transparent 1.6px) 0 0 / calc(var(--u) * 2.4) calc(var(--u) * 2.4),
+      radial-gradient(ellipse at center, #fffdf7 0%, var(--bg) 75%);
+    border: calc(var(--u) * .8) solid var(--text);
     overflow: hidden;
     font-family: var(--font);
     color: var(--text);
@@ -45,7 +49,7 @@
 
   /* ===== 0~2초: 제목 쾅 ===== */
   .title { font-size: calc(var(--u) * 19); line-height: .95; letter-spacing: -0.02em; }
-  .title .us { color: var(--yellow); display: block; }
+  .title .us { color: var(--yellow); display: block; -webkit-text-stroke: calc(var(--u) * .35) var(--text); paint-order: stroke fill; }
   .title .pick { display: block; }
   .title .pick b { color: var(--red); font-weight: inherit; }
   .scene.on .title { animation: slam .55s cubic-bezier(.2, 1.6, .4, 1) both; }
@@ -55,7 +59,7 @@
     100% { transform: scale(1); }
   }
   /* 쾅 할 때 화면 번쩍 + 흔들림 */
-  #flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+  #flash { position: absolute; inset: 0; background: var(--yellow); opacity: 0; pointer-events: none; }
   #flash.go { animation: flash .35s ease-out; }
   @keyframes flash { 0% { opacity: .85; } 100% { opacity: 0; } }
   #stage.shake { animation: bigshake .4s linear; }
@@ -70,14 +74,14 @@
   /* ===== 2~8초: 기능 4개 ===== */
   .feat .box { display: flex; flex-direction: column; align-items: center; }
   .feat .num {
-    font-size: calc(var(--u) * 3); color: var(--bg); background: var(--yellow);
+    font-size: calc(var(--u) * 3); color: #fff8ec; background: var(--text);
     padding: .15em .7em; border-radius: 999px; margin-bottom: calc(var(--u) * 2);
   }
   .feat h2 { font-size: calc(var(--u) * 11); line-height: 1.05; font-weight: 400; }
-  .feat h2 em { font-style: normal; color: var(--yellow); }
+  .feat h2 em { font-style: normal; color: var(--red); }
   .feat p {
     font-family: var(--font-body); font-weight: 900;
-    font-size: calc(var(--u) * 3.4); margin-top: calc(var(--u) * 2.2); color: #e9e9f0;
+    font-size: calc(var(--u) * 3.4); margin-top: calc(var(--u) * 2.2); color: #2d5a3f;
   }
   /* 효과 1: 확대 */
   .scene.on.fx-zoom .box { animation: zoomIn 1.5s cubic-bezier(.15, .9, .3, 1) both; }
@@ -107,20 +111,20 @@
   .scene.on .count:nth-child(2) { animation-delay: .25s; }
   .scene.on .count:nth-child(3) { animation-delay: .5s; }
   @keyframes up { to { opacity: 1; transform: none; } }
-  .count .big { font-size: calc(var(--u) * 13); line-height: 1; color: var(--yellow); font-variant-numeric: tabular-nums; }
+  .count .big { font-size: calc(var(--u) * 13); line-height: 1; color: var(--red); font-variant-numeric: tabular-nums; }
   .count .big small { font-size: .45em; color: var(--text); margin-left: .05em; }
-  .count .label { font-family: var(--font-body); font-weight: 900; font-size: calc(var(--u) * 2.6); margin-top: calc(var(--u) * 1.2); color: #e9e9f0; }
+  .count .label { font-family: var(--font-body); font-weight: 900; font-size: calc(var(--u) * 2.6); margin-top: calc(var(--u) * 1.2); color: #2d5a3f; }
   .counts-head { font-size: calc(var(--u) * 4.2); margin-bottom: calc(var(--u) * 3.5); }
   .counts-head span { color: var(--red); }
 
   /* ===== 12~15초: 마무리 ===== */
   .cta { font-size: calc(var(--u) * 12); line-height: 1; }
-  .cta span { color: var(--yellow); }
+  .cta span { color: var(--red); }
   .scene.on .cta { animation: slam .6s cubic-bezier(.2, 1.6, .4, 1) both; }
   .url {
     margin-top: calc(var(--u) * 4);
     font-family: var(--font-body); font-weight: 900; font-size: calc(var(--u) * 4.4);
-    color: var(--bg); background: var(--yellow); padding: .25em .8em; border-radius: calc(var(--u) * 1);
+    color: #fff8ec; background: var(--text); padding: .25em .8em; border-radius: calc(var(--u) * 1);
     opacity: 0;
   }
   .scene.on .url { animation: up .5s .6s ease-out forwards; }
@@ -132,11 +136,11 @@
   #replay {
     position: fixed; right: 20px; bottom: 20px; z-index: 10;
     font-family: var(--font-body); font-weight: 900; font-size: 16px;
-    color: #07070b; background: #ffd60a; border: 0; border-radius: 999px;
+    color: #1e3a2b; background: #ecb93f; border: 2px solid #1e3a2b; border-radius: 999px;
     padding: 12px 22px; cursor: pointer; box-shadow: 0 4px 16px rgba(0,0,0,.5);
   }
-  #replay:hover { background: #fff; }
-  #replay:focus-visible { outline: 3px solid #ff3b3b; outline-offset: 3px; }
+  #replay:hover { background: #fff8ec; }
+  #replay:focus-visible { outline: 3px solid #d4553a; outline-offset: 3px; }
 </style>
 </head>
 <body>
@@ -207,7 +211,7 @@
   <div id="bar"></div>
 </div>
 
-<button id="replay" type="button">↻ 다시보기</button>
+<button id="replay" type="button">다시보기</button>
 
 <script>
   // ===== 타임라인 (단위: 초) — 숫자만 바꾸면 순서·길이를 조절할 수 있어요 =====
